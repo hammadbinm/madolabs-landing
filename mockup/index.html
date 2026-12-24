@@ -480,6 +480,57 @@
     .itile{backdrop-filter:none;-webkit-backdrop-filter:none}
     .bg i,.bg i:nth-child(n){animation:none;will-change:auto;filter:blur(60px)}
   }
+  /* ===== Menu HP ===== */
+  .nav-act{display:flex;align-items:center;gap:8px}
+  .menu-btn{display:grid;place-content:center;gap:4px;width:42px;height:42px;border-radius:12px;cursor:pointer;color:var(--light);
+    background:rgba(244,246,248,.06);border:1px solid var(--glass-b)}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s}
+  header.nav.menu-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  header.nav.menu-open .menu-btn span:nth-child(2){opacity:0}
+  header.nav.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  header.nav.scrolled .menu-btn{width:38px;height:38px}
+  .mnav{position:absolute;left:8px;right:8px;top:calc(100% + 6px);display:grid;gap:4px;padding:8px;border-radius:16px;
+    background:rgba(13,21,39,.9);border:1px solid var(--glass-b);box-shadow:var(--glass-sh),0 24px 50px -20px rgba(0,0,0,.8);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .25s ease,visibility .25s}
+  header.nav.menu-open .mnav{opacity:1;visibility:visible;transform:none}
+  .mnav a{display:grid;gap:2px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:16px}
+  .mnav a small{font-weight:400;font-size:13px;color:var(--muted)}
+  .mnav a:active,.mnav a:hover{background:rgba(47,107,255,.16)}
+  @media(min-width:860px){.menu-btn,.mnav{display:none}}
+  @media(max-width:400px){.nav-act .btn-ghost{padding:0 12px;font-size:14px}}
+  @media (prefers-reduced-motion:reduce){.mnav,.menu-btn span{transition:none}}
+
+  /* ===== Contoh lembar soal di kartu SoalSiap ===== */
+  .buy{display:grid;gap:10px}
+  .sheet{width:100%;max-width:300px;margin:4px auto 0;padding:14px 14px 8px;border-radius:10px;background:#F4F6F8;color:#0D182C;
+    transform:rotate(-1.5deg);box-shadow:0 1px 0 #fff inset,0 22px 40px -20px rgba(0,0,0,.85),0 0 0 6px rgba(244,246,248,.05)}
+  .sh-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1.5px solid #0D182C}
+  .sh-top b{font-size:11px;font-weight:800}
+  .sh-top span{font-size:9px;font-weight:600;color:#1C47C4}
+  .sh-id{display:grid;grid-template-columns:auto 1fr auto .5fr;align-items:end;gap:6px;margin:8px 0 10px;font-size:9px;color:#475569}
+  .sh-id .ln{margin:0;height:1px;border-radius:0;background:#94A3B8}
+  .ln{height:6px;border-radius:3px;background:#CBD3E1;margin:0 0 5px}
+  .sh-q{display:flex;gap:6px;margin-bottom:8px}
+  .sh-q > i{font-style:normal;font-size:10px;font-weight:700;line-height:6px}
+  .sh-q > div{flex:1}
+  .sh-q ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:6px 0}
+  .sh-q li{display:flex;align-items:center;gap:5px}
+  .sh-q li .ln{flex:1;margin:0;height:5px}
+  .sh-q u{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid #94A3B8;display:grid;place-items:center;font-size:7px;font-weight:700;text-decoration:none;color:#475569}
+  .sh-src{padding:3px 6px;border-left:2px solid #2F6BFF;background:#E3EBFF;border-radius:0 4px 4px 0;font-size:8px;color:#1C47C4}
+  @media(min-width:768px){.feat .buy{padding-top:34px}}
+  .sheet-cap{text-align:center;font-size:12px;color:var(--muted);margin-bottom:4px}
+  @media (hover:hover) and (pointer:fine){.sheet{transition:transform .4s cubic-bezier(.16,1,.3,1)}.feat:hover .sheet{transform:rotate(0) translateY(-3px)}}
+
+  /* ===== Hitung mundur & form ===== */
+  .price .when .left{display:flex;width:fit-content;margin:0 0 8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;
+    color:#FDE68A;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
+  .price .when .left[hidden]{display:none}
+  input.bad{border-color:#F87171!important}
+  .btn.loading{opacity:.8;cursor:progress}
+  .btn.loading::before{content:"";width:14px;height:14px;margin-right:8px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:putar .7s linear infinite}
+  @keyframes putar{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -497,8 +548,16 @@
       <a href="#gratis">Gratis</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-ghost" href="#tools">Lihat tools</a>
+    <div class="nav-act">
+      <a class="btn btn-ghost" href="#tools">Lihat tools</a>
+      <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu HP">
+    <a href="#tools">Tools<small>SoalSiap dan tools lainnya</small></a>
+    <a href="#gratis">Prompt gratis<small>PDF dari Reels, dikirim lewat WA</small></a>
+    <a href="#faq">FAQ<small>Pertanyaan yang sering muncul</small></a>
+  </nav>
 </header>
 
 <!-- HERO -->
@@ -527,30 +586,6 @@
     <div class="mascot">
       <img class="cast" src="img/maskot-tunjuk.webp" alt="" aria-hidden="true" width="453" height="879">
       <img src="img/maskot-tunjuk.webp" alt="Maskot Mado Labs menunjuk ke judul" width="453" height="879">
-    </div>
-  </div>
-</section>
-
-<!-- VALUE PROPS -->
-<section class="values">
-  <div class="wrap">
-    <div class="sec-head"><h2>Kenapa tools Mado Labs</h2></div>
-    <div class="vgrid">
-      <div class="vitem">
-        <div class="itile"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
-        <h3>Hasil jadi, bukan prompt</h3>
-        <p>Anda tinggal mengisi. Tools yang mengurus perintah ke AI, jadi hasilnya konsisten tiap kali dipakai.</p>
-      </div>
-      <div class="vitem">
-        <div class="itile"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
-        <h3>Sekali bayar</h3>
-        <p>Tanpa langganan bulanan. Beli sekali di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118">, lalu pakai berulang kali.</p>
-      </div>
-      <div class="vitem">
-        <div class="itile"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Jujur soal AI</h3>
-        <p>AI bisa keliru. Karena itu tools kami memudahkan Anda memeriksa hasil sebelum dipakai.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -591,10 +626,19 @@
             <li>Bisa dari HP atau laptop</li>
           </ul>
         </div>
-        <div class="price">
+        <div class="buy">
+          <div class="sheet" aria-hidden="true">
+            <div class="sh-top"><b>Soal Pilihan Ganda</b><span>Paket A · Versi Siswa</span></div>
+            <div class="sh-id"><span>Nama</span><p class="ln"></p><span>Kelas</span><p class="ln"></p></div>
+            <div class="sh-q"><i>1.</i><div><p class="ln" style="width:92%"></p><p class="ln" style="width:58%"></p><ul><li><u>A</u><p class="ln"></p></li><li><u>B</u><p class="ln"></p></li><li><u>C</u><p class="ln"></p></li><li><u>D</u><p class="ln"></p></li></ul><div class="sh-src">Kutipan kalimat sumber dari materi Anda</div></div></div>
+            <div class="sh-q"><i>2.</i><div><p class="ln" style="width:80%"></p><p class="ln" style="width:44%"></p><ul><li><u>A</u><p class="ln"></p></li><li><u>B</u><p class="ln"></p></li><li><u>C</u><p class="ln"></p></li><li><u>D</u><p class="ln"></p></li></ul><div class="sh-src">Kutipan kalimat sumber dari materi Anda</div></div></div>
+          </div>
+          <p class="sheet-cap">Contoh tata letak lembar soal</p>
+          <div class="price">
           <div class="amt">Rp49.000<small>sekali bayar</small></div>
-          <div class="when">Harga ini sampai 31 Jan. Mulai 1 Feb jadi Rp69.000.</div>
+          <div class="when"><span class="left" id="sisa" hidden></span>Harga ini sampai 31 Jan 2027. Mulai 1 Feb 2027 jadi Rp69.000.</div>
           <a class="btn btn-primary" href="https://madolabs.lynk.id/p/soalsiap">Beli SoalSiap di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118"></a>
+        </div>
         </div>
       </article>
 
@@ -616,6 +660,30 @@
         <p class="desc">Ada pekerjaan berulang yang ingin dibantu AI? Ceritakan lewat DM. Tools baru kami mulai dari situ.</p>
         <a class="btn btn-ghost" href="https://instagram.com/madolabs.ai">DM @madolabs.ai</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="values">
+  <div class="wrap">
+    <div class="sec-head"><h2>Kenapa tools Mado Labs</h2></div>
+    <div class="vgrid">
+      <div class="vitem">
+        <div class="itile"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Hasil jadi, bukan prompt</h3>
+        <p>Anda tinggal mengisi. Tools yang mengurus perintah ke AI, jadi hasilnya konsisten tiap kali dipakai.</p>
+      </div>
+      <div class="vitem">
+        <div class="itile"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+        <h3>Sekali bayar</h3>
+        <p>Tanpa langganan bulanan. Beli sekali di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118">, lalu pakai berulang kali.</p>
+      </div>
+      <div class="vitem">
+        <div class="itile"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Jujur soal AI</h3>
+        <p>AI bisa keliru. Karena itu tools kami memudahkan Anda memeriksa hasil sebelum dipakai.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -702,9 +770,26 @@
 <div class="tag-mock">Contoh tampilan</div>
 
 <script>
-  document.getElementById('fg').addEventListener('submit', function(e){
-    e.preventDefault(); document.getElementById('okg').style.display='block';
-  });
+  // Form prompt gratis: pesan berbahasa Indonesia, cek format nomor WA, dan tanda sedang mengirim
+  (function(){
+    var f = document.getElementById('fg'), nm = document.getElementById('gn'), wa = document.getElementById('gw');
+    var btn = f.querySelector('button[type=submit]'), ok = document.getElementById('okg');
+    function cekNama(){ nm.setCustomValidity(nm.value.trim().length < 2 ? 'Isi nama Anda dulu, ya.' : ''); }
+    function cekWa(){
+      var d = wa.value.replace(/[\s.-]/g, '');
+      var pas = /^(\+?62|0)8\d{7,12}$/.test(d);
+      wa.setCustomValidity(!d ? 'Isi nomor WhatsApp Anda dulu, ya.' : (pas ? '' : 'Nomor WA sepertinya belum benar. Contoh: 0812 3456 7890'));
+      wa.classList.toggle('bad', !!d && !pas);
+    }
+    nm.addEventListener('input', cekNama); wa.addEventListener('input', cekWa);
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); cekNama(); cekWa();
+      if (!f.reportValidity()) return;
+      btn.disabled = true; btn.classList.add('loading'); var t = btn.textContent; btn.textContent = 'Mengirim...';
+      setTimeout(function(){ btn.disabled = false; btn.classList.remove('loading'); btn.textContent = t; ok.style.display = 'block'; }, 900);
+    });
+    cekNama(); cekWa();
+  })();
   // Hanya satu jawaban FAQ terbuka sekaligus, seperti referensi
   document.querySelectorAll('details').forEach(function(d){
     d.addEventListener('toggle', function(){
@@ -846,6 +931,38 @@
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
     cards.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+<script>
+  // Menu HP
+  (function(){
+    var b = document.querySelector('.menu-btn'), m = document.getElementById('mnav'), h = document.querySelector('header.nav');
+    function set(open){ h.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu'); }
+    b.addEventListener('click', function(e){ e.stopPropagation(); set(!h.classList.contains('menu-open')); });
+    m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+    document.addEventListener('click', function(e){ if (!h.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function(){ if (innerWidth >= 860) set(false); });
+  })();
+  // Label "Contoh tampilan" disembunyikan saat baris bawah footer terlihat
+  (function(){
+    var tag = document.querySelector('.tag-mock'), row = document.querySelector('footer .soc');
+    if (!tag || !row) return; row = row.parentElement;
+    tag.style.transition = 'opacity .25s';
+    function upd(){ var r = row.getBoundingClientRect(); var lihat = r.top < innerHeight; tag.style.opacity = lihat ? '0' : ''; tag.style.pointerEvents = lihat ? 'none' : ''; }
+    window.addEventListener('scroll', upd, { passive:true }); window.addEventListener('resize', upd); upd();
+  })();
+  // Hitung mundur harga (waktu Indonesia Barat)
+  (function(){
+    var batas = new Date('2027-02-01T00:00:00+07:00'), el = document.getElementById('sisa');
+    var ms = batas - new Date(), hari = Math.ceil(ms / 864e5);
+    if (ms <= 0) {
+      document.querySelector('.price .amt').firstChild.nodeValue = 'Rp69.000';
+      el.parentNode.lastChild.nodeValue = 'Harga normal.';
+      return;
+    }
+    el.textContent = hari <= 1 ? 'Hari terakhir harga ini' : 'Sisa ' + hari + ' hari';
+    el.hidden = false;
   })();
 </script>
 </body>
