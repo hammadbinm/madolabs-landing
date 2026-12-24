@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mado Labs · Tools AI yang langsung kasih hasil</title>
+<meta name="description" content="Mado Labs membuat tools AI yang langsung memberi hasil jadi. Sekali bayar, dipakai berulang, tanpa langganan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Palet dari pemilik */
+    --navy:#0D182C;     /* latar utama */
+    --surface:#152139;  /* kartu, input */
+    --light:#F4F6F8;    /* teks utama, bagian terang */
+    --deep:#0D1527;     /* latar paling gelap */
+    /* Aksen: biru brand Mado Labs (hoodie maskot, Reels) */
+    --blue:#2F6BFF;
+    --blue-d:#1C47C4;
+    --muted:#9AA6BC;
+    --line:rgba(244,246,248,.09);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--deep);color:var(--light);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+  @media(min-width:768px){.wrap{padding:0 32px}}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+  .ital{font-style:italic;font-weight:800}
+  section{padding:72px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 40px}
+  .sec-head h2{font-size:clamp(26px,4.2vw,38px);font-weight:700}
+  .sec-head p{color:var(--muted);margin-top:10px}
+
+  /* Tombol */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(180deg,#3B77FF,var(--blue-d));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -8px rgba(47,107,255,.7)}
+  .btn-primary:hover{background:linear-gradient(180deg,#4A82FF,#2251D6)}
+  .btn-ghost{background:rgba(244,246,248,.06);border-color:rgba(244,246,248,.16);color:var(--light)}
+  .btn-ghost:hover{background:rgba(244,246,248,.11)}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(13,21,39,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .logo svg{width:28px;height:20px}
+  .nav-links{display:none;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--light)}
+  .nav .btn{height:40px;padding:0 16px;font-size:14px}
+  @media(min-width:860px){.nav-links{display:flex}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:32px 0 0;background:
+      radial-gradient(900px 500px at 78% 40%,rgba(47,107,255,.32),transparent 60%),
+      radial-gradient(700px 420px at 10% 0%,rgba(47,107,255,.14),transparent 60%),
+      linear-gradient(180deg,#10204A 0%,var(--navy) 70%,var(--deep) 100%)}
+  .hero-waves{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 118px;grid-template-areas:"text text" "cta mascot";column-gap:8px;align-items:end}
+  .hero-text{grid-area:text}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#B9CBFF;background:rgba(47,107,255,.14);border:1px solid rgba(47,107,255,.35);padding:6px 12px;border-radius:999px}
+  /* Titik "online": hijau menyala dengan denyut pelan */
+  .eyebrow i{position:relative;width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px rgba(34,197,94,.18),0 0 8px rgba(34,197,94,.75)}
+  .eyebrow i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22C55E;animation:online 1.8s cubic-bezier(0,0,.2,1) infinite}
+  @keyframes online{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.eyebrow i::after{animation:none;opacity:0}}
+  .hero h1{font-size:clamp(36px,8.4vw,64px);margin:18px 0 16px}
+  .hero h1 em{color:#7FA4FF}
+  .hero-sub{color:#C5CEDD;font-size:clamp(16px,2.2vw,18px);max-width:520px}
+  .hero-cta{grid-area:cta;display:flex;flex-direction:column;gap:10px;padding:24px 0 40px}
+  .hero-cta .note{font-size:13px;color:var(--muted);margin-top:4px}
+  .mascot{position:relative;align-self:end}
+  .hero .mascot{grid-area:mascot}
+  .mascot::before{content:"";position:absolute;left:50%;top:52%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(47,107,255,.55),rgba(47,107,255,0) 62%);z-index:0}
+  .mascot img{position:relative;z-index:1;filter:drop-shadow(0 0 1px rgba(150,180,255,.6)) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+  .hero .mascot img{width:100%}
+  .hero .mascot{padding-bottom:24px}
+  .mascot::after{content:"";position:absolute;left:50%;bottom:0;width:70%;height:18px;transform:translate(-50%,40%);background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);z-index:0}
+  .hero .mascot::after{bottom:24px}
+  /* Bayangan jatuh ke kiri (cahaya dari kanan) */
+  .mascot .cast{position:absolute;left:0;bottom:24px;width:100%;z-index:0;pointer-events:none;
+    transform-origin:50% 100%;transform:skewX(58deg) scaleY(.32);
+    filter:brightness(0) blur(6px);opacity:.5;
+    -webkit-mask-image:linear-gradient(to top,#000 25%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:linear-gradient(to top,#000 25%,rgba(0,0,0,.35) 75%,transparent 100%)}
+  .hero .mascot img:not(.cast){filter:drop-shadow(-6px 0 10px rgba(0,0,0,.35)) drop-shadow(1px 0 1px rgba(150,180,255,.7)) drop-shadow(0 18px 30px rgba(0,0,0,.4))}
+  @media(min-width:860px){
+    .hero{padding-top:72px}
+    .hero .wrap{grid-template-columns:1.15fr .85fr;grid-template-areas:"text mascot" "cta mascot";column-gap:40px;align-items:center}
+    .hero-cta{flex-direction:row;flex-wrap:wrap;padding:30px 0 96px;align-self:start}
+    .hero-cta .note{flex-basis:100%}
+    .hero .mascot{justify-self:center;width:290px;align-self:end;padding-bottom:48px}
+    .hero .mascot::after{bottom:48px}
+    .hero .mascot .cast{bottom:48px}
+  }
+
+  /* Value props */
+  .values{background:linear-gradient(180deg,var(--deep),var(--navy))}
+  .vgrid{display:grid;gap:28px}
+  @media(min-width:768px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+  .vitem{text-align:center;padding:0 8px}
+  .vitem h3{font-size:19px;font-weight:600;margin:18px 0 6px}
+  .vitem p{color:var(--muted);font-size:15px;max-width:300px;margin:0 auto}
+  .itile{width:64px;height:64px;margin:0 auto;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#4A82FF,var(--blue-d) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.18),0 10px 24px -10px rgba(47,107,255,.8);border:1px solid rgba(255,255,255,.14)}
+  .itile svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Strip pengganti logo */
+  .strip{padding:8px 0 64px;background:var(--navy)}
+  .strip p{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:10px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+  .chip svg{width:16px;height:16px;stroke:#7FA4FF;fill:none;stroke-width:2}
+
+  /* Tools */
+  .tools{background:radial-gradient(ellipse 60% 50% at 50% 35%,rgba(47,107,255,.12),transparent 100%),var(--navy)}
+  .tgrid{display:grid;gap:16px}
+  @media(min-width:768px){.tgrid{grid-template-columns:1fr 1fr}.tcard.feat{grid-column:1/-1}}
+  .tcard{position:relative;border-radius:var(--r);padding:24px;background:linear-gradient(180deg,rgba(21,33,57,.95),rgba(21,33,57,.7));border:1px solid rgba(127,164,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .tcard .itile{margin:0 0 18px;width:56px;height:56px;border-radius:14px}
+  .tcard .itile svg{width:24px;height:24px}
+  .tcard h3{font-size:21px;font-weight:700}
+  .tcard .for{font-size:13px;color:#7FA4FF;font-weight:600;margin-top:4px}
+  .tcard p.desc{color:#C5CEDD;font-size:15px;margin:12px 0 0}
+  .badge{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+  .badge.ok{background:rgba(45,212,191,.12);color:#5EEAD4;border:1px solid rgba(45,212,191,.3)}
+  .badge.soon{background:rgba(244,246,248,.08);color:var(--light);border:1px solid var(--line)}
+  .feat{display:grid;gap:24px}
+  @media(min-width:768px){.feat{grid-template-columns:1.2fr .8fr;align-items:center;padding:32px}}
+  .ticks{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:14px;color:#D6DCE7}
+  .ticks li{display:flex;gap:10px;align-items:flex-start}
+  .ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(47,107,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237FA4FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+  .price{border-radius:14px;padding:20px;background:var(--deep);border:1px solid var(--line)}
+  .price .amt{font-size:34px;font-weight:800;font-style:italic;letter-spacing:-.02em}
+  .price .amt small{font-size:14px;font-weight:500;font-style:normal;color:var(--muted);margin-left:6px}
+  .price .when{font-size:14px;color:#C5CEDD;margin:6px 0 16px}
+  .price .btn{width:100%}
+  .tcard .btn{margin-top:20px}
+  .tcard.soonc .btn{width:100%}
+  @media(min-width:768px){.tcard.soonc .btn{width:auto}}
+
+  /* Reels */
+  .reels{background:linear-gradient(180deg,var(--navy),var(--deep))}
+  .reels .sec-head{position:relative}
+  .rgrid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media(min-width:768px){.rgrid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  .rcard{border-radius:var(--r);padding:16px;background:rgba(21,33,57,.6);border:1px solid var(--line);transition:border-color .15s,transform .15s}
+  .rcard:hover{border-color:rgba(127,164,255,.4);transform:translateY(-2px)}
+  .thumb{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(150deg,#1A2B52,#10204A)}
+  .thumb span{position:absolute;left:10px;top:8px;font-size:12px;font-weight:700;font-style:italic;color:#B9CBFF}
+  .play{width:40px;height:40px;border-radius:50%;background:rgba(244,246,248,.14);display:grid;place-items:center;border:1px solid rgba(244,246,248,.25)}
+  .play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+  .rcard h3{font-size:15px;font-weight:600;margin-top:12px;line-height:1.35}
+  .rcard p{font-size:13px;color:var(--muted);margin-top:4px}
+  .follow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+
+  /* FAQ */
+  .faq{background:var(--deep)}
+  .faq-layout{display:grid;gap:24px}
+  .faq-mascot{display:flex;align-items:center;gap:16px}
+  .faq-mascot .mascot{width:96px;flex:none}
+  .faq-mascot .mascot::before{width:180%}
+  .faq-mascot p{color:var(--muted);font-size:15px}
+  .faq-mascot h2{font-size:clamp(26px,4.2vw,38px);font-weight:700;margin-bottom:6px}
+  @media(min-width:860px){
+    .faq-layout{grid-template-columns:280px 1fr;gap:48px;align-items:start}
+    .faq-mascot{flex-direction:column;align-items:flex-start;position:sticky;top:96px}
+    .faq-mascot .mascot{width:150px;order:2;margin-top:8px}
+  }
+  details{border-bottom:1px solid var(--line);border-radius:14px;transition:background .2s}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 18px;font-weight:500;font-size:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .2s}
+  details[open]{background:linear-gradient(180deg,#2F6BFF,#1C47C4);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+  details[open] summary svg{transform:rotate(180deg)}
+  details .ans{padding:0 18px 20px;color:#E3EAFF;font-size:15px}
+  details + details{margin-top:4px}
+
+  /* Form waiting list */
+  form{display:grid;gap:16px}
+  @media(min-width:640px){form{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+  label{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+  label small{color:var(--muted);font-weight:400}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--light);background:var(--surface);border:1px solid rgba(244,246,248,.1);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .15s}
+  input::placeholder,textarea::placeholder{color:#6F7C94}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA6BC' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+  textarea{min-height:110px;resize:vertical}
+  .form-foot{display:flex;flex-direction:column;gap:10px}
+  .form-foot .btn{width:100%}
+  @media(min-width:640px){.form-foot{flex-direction:row;align-items:center;gap:16px}.form-foot .btn{width:auto}}
+  .form-foot p{font-size:13px;color:var(--muted)}
+  .done{display:none;padding:14px 16px;border-radius:12px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3);color:#99F6E4;font-size:14px}
+
+  /* Footer */
+  footer{background:linear-gradient(180deg,#1C3E9E,#16318A);padding:48px 0 28px}
+  .fgrid{display:grid;gap:32px}
+  @media(min-width:768px){.fgrid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+  .fgrid p{font-size:14px;color:#C8D5FF;margin-top:12px;max-width:280px}
+  .fgrid h4{font-size:15px;font-weight:600;margin-bottom:12px}
+  .fgrid ul{list-style:none;display:grid;gap:8px;font-size:14px;color:#DCE4FF}
+  .fgrid a:hover{color:#fff;text-decoration:underline}
+  .fbot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13px;color:#C8D5FF}
+  .soc{display:flex;gap:10px}
+  .soc a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .soc a:hover{background:rgba(255,255,255,.25)}
+  .soc svg{width:16px;height:16px;fill:currentColor}
+
+  /* ===== Glassmorphism + latar halus ===== */
+  :root{
+    --glass:linear-gradient(135deg,rgba(244,246,248,.09),rgba(244,246,248,.025));
+    --glass-b:rgba(244,246,248,.13);
+    --glass-blur:blur(20px) saturate(150%);
+    --glass-sh:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.02),0 24px 48px -24px rgba(0,0,0,.6);
+  }
+  body{background:var(--deep)}
+  /* Satu latar menyambung, tanpa garis potong antarbagian */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+      radial-gradient(120% 80% at 50% 0%,#12244F 0%,var(--navy) 45%,var(--deep) 100%)}
+  .bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+  .bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#2F6BFF;opacity:.35;animation:drift1 26s ease-in-out infinite alternate}
+  .bg i:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:18vh;background:#1C47C4;opacity:.45;animation:drift2 32s ease-in-out infinite alternate}
+  .bg i:nth-child(3){width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;background:#152139;opacity:.9;animation:drift3 28s ease-in-out infinite alternate}
+  .bg i:nth-child(4){width:22vmax;height:22vmax;right:18vw;bottom:8vh;background:#3B77FF;opacity:.22;animation:drift1 36s ease-in-out infinite alternate-reverse}
+  .bg::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes drift1{to{transform:translate(8vw,10vh) scale(1.08)}}
+  @keyframes drift2{to{transform:translate(-10vw,8vh) scale(.92)}}
+  @keyframes drift3{to{transform:translate(6vw,-8vh) scale(1.05)}}
+  @media (prefers-reduced-motion:reduce){.bg i{animation:none}}
+
+  .hero,.values,.strip,.tools,.reels,.faq{background:transparent}
+  .hero{background:radial-gradient(60% 70% at 75% 45%,rgba(47,107,255,.22),transparent 70%)}
+  .hero-waves{opacity:.14}
+
+  /* Resep kaca */
+  .nav,.tcard,.rcard,.chip,.eyebrow,.btn-ghost,.price,.faq-panel,footer{
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+  .nav{background:rgba(13,21,39,.45);border-bottom:1px solid var(--glass-b)}
+  .tcard,.rcard,.faq-panel{background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-sh)}
+  .tcard{border-radius:24px}
+  .rcard{border-radius:20px}
+  .rcard:hover{border-color:rgba(127,164,255,.45);background:linear-gradient(135deg,rgba(244,246,248,.13),rgba(244,246,248,.04))}
+  .thumb{background:linear-gradient(150deg,rgba(47,107,255,.35),rgba(21,33,57,.6));border:1px solid rgba(255,255,255,.08)}
+  .chip{background:rgba(244,246,248,.06);border:1px solid var(--glass-b)}
+  .eyebrow{background:rgba(47,107,255,.16)}
+  .btn-ghost{background:rgba(244,246,248,.07);border-color:var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  .btn-ghost:hover{background:rgba(244,246,248,.14)}
+  .price{background:rgba(13,21,39,.45);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .itile{backdrop-filter:blur(6px)}
+
+  .faq-panel{border-radius:24px;padding:8px}
+  details{border-bottom-color:rgba(244,246,248,.07)}
+  details:last-child{border-bottom:0}
+  details[open]{background:linear-gradient(135deg,rgba(59,119,255,.75),rgba(28,71,196,.6));border:1px solid rgba(160,190,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 32px -16px rgba(47,107,255,.6)}
+
+  input,select,textarea{background-color:rgba(13,21,39,.45);border-color:var(--glass-b);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+  input:focus,select:focus,textarea:focus{background-color:rgba(13,21,39,.6);box-shadow:0 0 0 3px rgba(47,107,255,.25)}
+  select option{background:var(--surface)}
+
+  footer{background:rgba(13,21,39,.5);border-top:1px solid var(--glass-b)}
+  .fgrid p,.fbot{color:var(--muted)}
+  .fgrid ul{color:#C5CEDD}
+  .soc a{background:rgba(244,246,248,.08);border:1px solid var(--glass-b)}
+
+  .lynk{display:inline-block;height:.92em;width:auto;vertical-align:-.08em;margin-left:.15em}
+  .btn .lynk{height:1em;margin-left:.3em}
+  /* Smooth scrolling (Lenis) */
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto !important}
+  .lenis.lenis-stopped{overflow:hidden}
+  section[id]{scroll-margin-top:72px}
+  html,body{overflow-x:clip}
+  /* ===== Penyeimbang tata letak HP ===== */
+  @media (max-width:767px){
+    section{padding:52px 0}
+    .sec-head{margin-bottom:28px}
+    .sec-head p{font-size:15px}
+
+    /* Hero */
+    .hero{padding-top:28px}
+    .hero h1{margin:16px 0 12px}
+    .hero-cta{padding:20px 0 28px}
+    .hero-cta .note{font-size:12px}
+
+    /* Keunggulan: ikon di kiri, teks di kanan, rata kiri */
+    .values{padding-top:44px}
+    .vgrid{gap:12px}
+    .vitem{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;padding:16px;border-radius:18px;
+      background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-sh);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+    .vitem .itile{width:52px;height:52px;border-radius:14px;margin:0;grid-row:span 2}
+    .vitem .itile svg{width:22px;height:22px}
+    .vitem h3{margin:2px 0 4px;font-size:17px}
+    .vitem p{margin:0;max-width:none;font-size:14px}
+
+    /* Info singkat: grid 2x2 sama lebar */
+    .strip{padding:28px 0 8px}
+    .strip p{margin-bottom:14px}
+    .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .chip{justify-content:flex-start;border-radius:14px;padding:12px;font-size:13px;line-height:1.3}
+    .chip svg{flex:none}
+
+    /* Tools */
+    .tgrid{gap:14px}
+    .tcard{padding:20px}
+    .badge{top:20px;right:20px}
+    .price{padding:18px}
+    .price .amt{font-size:30px}
+
+    /* Reels: tinggi kartu seragam, tombol sosial 3 kolom */
+    .rgrid{gap:10px}
+    .rcard{padding:10px;display:flex;flex-direction:column}
+    .rcard h3{font-size:14px;margin-top:10px}
+    .rcard p{font-size:12px}
+    .follow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+    .follow .btn{padding:0 8px;height:46px;font-size:14px}
+
+    /* FAQ: judul di tengah, maskot di atasnya */
+    .faq-mascot{flex-direction:column;text-align:center;gap:6px}
+    .faq-mascot .mascot{width:88px;align-self:center}
+    .faq-layout{gap:20px}
+    details summary{padding:16px 14px;font-size:15px}
+    details .ans{padding:0 14px 16px;font-size:14px}
+
+    /* Form */
+    form{gap:14px}
+    .form-foot p{text-align:center}
+
+    /* Footer: tiga kelompok link berdampingan */
+    footer{padding:36px 0 24px}
+    .fgrid{grid-template-columns:repeat(3,1fr);gap:24px 12px}
+    .fgrid > div:first-child{grid-column:1/-1}
+    .fgrid h4{font-size:14px;margin-bottom:10px}
+    .fgrid ul{font-size:13px;gap:8px}
+    .fbot{margin-top:28px}
+  }
+
+  /* ===== Sticky header: polos di atas, jadi pil kaca saat digulir ===== */
+  header.nav{position:sticky;top:0;background:transparent;border-bottom:1px solid transparent;
+    backdrop-filter:none;-webkit-backdrop-filter:none;transition:padding .35s ease}
+  header.nav .wrap{height:64px;border:1px solid transparent;border-radius:0;
+    transition:height .35s ease,max-width .35s ease,background-color .35s ease,border-color .35s ease,border-radius .35s ease,box-shadow .35s ease}
+  header.nav.scrolled{padding-top:8px}
+  header.nav.scrolled .wrap{height:56px;max-width:1040px;width:calc(100% - 24px);border-radius:16px;
+    background-color:rgba(13,21,39,.6);border-color:var(--glass-b);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 34px -14px rgba(0,0,0,.7)}
+  header.nav.scrolled .btn{height:38px}
+  @media (max-width:767px){
+    header.nav.scrolled .wrap{width:calc(100% - 16px);padding:0 12px;border-radius:14px;height:54px}
+    header.nav.scrolled{padding-top:6px}
+  }
+  @media (prefers-reduced-motion:reduce){header.nav,header.nav .wrap{transition:none}}
+
+  /* ===== Tombol kembali ke atas ===== */
+  .to-top{position:fixed;right:20px;bottom:20px;z-index:25;width:52px;height:52px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;color:var(--light);border:1px solid var(--glass-b);
+    background:rgba(13,21,39,.55);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px -12px rgba(0,0,0,.7);
+    opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
+    transition:opacity .3s ease,transform .3s ease,visibility .3s,background-color .2s}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top{margin-bottom:var(--lift,0px)}
+  .to-top:hover{background-color:rgba(47,107,255,.35)}
+  .to-top:active{transform:scale(.94)}
+  .to-top:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .to-top svg.arrow{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .to-top svg.ring{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg);pointer-events:none}
+  .to-top .ring circle{fill:none;stroke-width:2.5}
+  .to-top .ring .trk{stroke:rgba(244,246,248,.08)}
+  .to-top .ring .bar{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+  @media (max-width:767px){.to-top{right:14px;bottom:14px;width:46px;height:46px}}
+  @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+
+  /* ===== Hover feedback ===== */
+  .btn,.tcard,.rcard,.chip,.vitem,.itile,.play,.soc a,.nav-links a,.logo,details summary,input,select,textarea{
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease,background-color .25s ease,color .2s ease,opacity .2s ease}
+  /* Cahaya senter mengikuti kursor di dalam kartu kaca */
+  .tcard,.rcard,.chip,.vitem{position:relative;isolation:isolate}
+  .tcard::after,.rcard::after,.chip::after,.vitem::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    opacity:0;transition:opacity .3s ease;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(127,164,255,.16),transparent 65%)}
+
+  @media (hover:hover) and (pointer:fine){
+    /* Tombol: terangkat sedikit + cahaya */
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px -10px rgba(47,107,255,.85)}
+    .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(127,164,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px -12px rgba(0,0,0,.7)}
+    /* Kartu: terangkat, garis tepi menyala, ikon membesar */
+    .tcard:hover,.rcard:hover{transform:translateY(-4px);border-color:rgba(127,164,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 28px 50px -24px rgba(0,0,0,.75),0 0 0 1px rgba(127,164,255,.08)}
+    .tcard:hover::after,.rcard:hover::after,.chip:hover::after,.vitem:hover::after{opacity:1}
+    .tcard:hover .itile,.vitem:hover .itile{transform:translateY(-2px) scale(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -10px rgba(47,107,255,.95)}
+    .rcard:hover .play{transform:scale(1.12);background:var(--blue);border-color:rgba(255,255,255,.4)}
+    .chip:hover{transform:translateY(-2px);border-color:rgba(127,164,255,.4)}
+    /* Nav: garis bawah meluncur */
+    .nav-links a{position:relative}
+    .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .25s ease}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .logo:hover{opacity:.85}
+    /* FAQ: baris menyala tipis */
+    details:not([open]) summary:hover{background:rgba(244,246,248,.05);border-radius:14px}
+    details summary:hover svg{transform:translateY(2px)}
+    details[open] summary:hover svg{transform:rotate(180deg) translateY(2px)}
+    /* Form */
+    input:hover,select:hover,textarea:hover{border-color:rgba(127,164,255,.35)}
+    /* Footer */
+    .soc a:hover{transform:translateY(-2px);background:rgba(47,107,255,.35);border-color:rgba(127,164,255,.5)}
+    .fgrid a:hover{color:#fff;text-decoration:none}
+    .fgrid ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease,color .2s}
+    .fgrid ul a:hover{background-size:100% 1px}
+  }
+  /* HP / layar sentuh: efek tekan */
+  .btn:active{transform:scale(.97)}
+  .tcard:active,.rcard:active,.chip:active,.soc a:active{transform:scale(.985)}
+  details summary:active{background:rgba(244,246,248,.06);border-radius:14px}
+  @media (prefers-reduced-motion:reduce){
+    .btn,.tcard,.rcard,.chip,.vitem,.itile,.play,.soc a{transition:none!important;transform:none!important}
+  }
+
+  /* ===== Judul muncul per kata (GSAP) ===== */
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .28em .12em;margin:0 -.1em -.28em -.12em}
+  .w.w-open{overflow:visible}
+  .w > .wi{display:inline-block;will-change:transform}
+
+  .tag-mock{position:fixed;left:12px;bottom:12px;z-index:30;font-size:12px;background:#F4F6F8;color:#0D182C;padding:6px 10px;border-radius:8px;font-weight:600;opacity:.85}
+  /* ===== Prompt gratis (lead magnet) ===== */
+  .gratis{background:transparent}
+  .gratis .sec-head .eyebrow{margin-bottom:14px}
+  .lm{display:grid;gap:28px;max-width:980px;margin:0 auto;padding:22px;border-radius:24px;
+    background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-sh);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+  .lm h3{font-size:18px;font-weight:700}
+  .lm-info{display:grid;gap:26px;justify-items:center}
+  .lm-info > div:last-child{justify-self:stretch}
+  .lm-info .ticks{margin-top:12px}
+  .pdf{perspective:900px;padding:6px 14px 10px 0}
+  .pdf-cover{position:relative;width:164px;aspect-ratio:3/4;padding:16px 14px;display:flex;flex-direction:column;gap:4px;color:#fff;
+    border-radius:5px 12px 12px 5px;background:linear-gradient(160deg,#3B77FF 0%,#1C47C4 38%,#152139 92%);
+    transform:rotateY(-16deg) rotate(-3deg);transition:transform .5s cubic-bezier(.16,1,.3,1);
+    box-shadow:inset 7px 0 0 rgba(0,0,0,.22),inset 8px 0 0 rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.3),
+      20px 26px 40px -18px rgba(0,0,0,.85),0 0 46px -12px rgba(47,107,255,.65)}
+  .pdf-cover::after{content:"";position:absolute;top:5px;bottom:5px;right:-6px;width:6px;border-radius:0 3px 3px 0;
+    background:repeating-linear-gradient(180deg,#E9EDF4 0 2px,#C9D1DE 2px 3px)}
+  .pdf-cover svg{width:24px;height:24px;margin-left:6px}
+  .pdf-cover em{position:absolute;top:13px;right:12px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.18)}
+  .pdf-cover b{margin-top:auto;margin-left:6px;font-size:18px;font-weight:800;font-style:italic;line-height:1.08}
+  .pdf-cover span{margin-left:6px;font-size:11px;color:#C7D6FF}
+  @media (hover:hover) and (pointer:fine){.lm:hover .pdf-cover{transform:rotateY(-6deg) rotate(-1deg) translateY(-4px)}}
+  .lm-form{grid-template-columns:1fr!important;gap:14px;align-content:start}
+  .lm-sub{font-size:14px;color:var(--muted);margin-top:6px}
+  .lm-form .btn{width:100%;margin-top:4px}
+  .lm-note{font-size:12.5px;color:var(--muted);text-align:center}
+  @media(min-width:640px){.lm-info{grid-template-columns:auto 1fr;align-items:center;justify-items:start}}
+  @media(min-width:900px){
+    .lm{grid-template-columns:1.1fr 1fr;gap:0;padding:36px}
+    .lm-info{padding-right:36px}
+    .lm-form{padding-left:36px;border-left:1px solid var(--glass-b)}
+  }
+  /* Maskot di sampul PDF */
+  .pdf-art{position:absolute;inset:0;margin:0!important;border-radius:inherit;overflow:hidden;pointer-events:none}
+  .pdf-art img{position:absolute;left:50%;top:24px;width:112px;max-width:none;transform:translateX(-46%);
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+  .pdf-art::before{content:"";position:absolute;left:50%;top:34%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(127,164,255,.55),transparent 65%)}
+  .pdf-art::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;
+    background:linear-gradient(180deg,transparent,rgba(13,24,44,.85) 45%,#0D182C)}
+  .pdf-cover svg,.pdf-cover em,.pdf-cover b,.pdf-cover span:not(.pdf-art){position:relative;z-index:1}
+  .pdf-cover em{position:absolute}
+  .follow-row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px}
+  .follow-row > span{font-size:14px;color:var(--muted)}
+  .follow-row .follow{margin-top:0}
+  .follow .btn svg{width:16px;height:16px;fill:currentColor;margin-right:8px;flex:none}
+  @media(max-width:767px){.follow .btn svg{margin-right:6px}.lm{padding:22px 18px}}
+  @media(max-width:899px){.lm-form{padding-top:26px;border-top:1px solid var(--glass-b)}}
+  @media (prefers-reduced-motion:reduce){.pdf-cover{transition:none}}
+  /* ===== Versi ringan untuk HP ===== */
+  @media (max-width:767px){
+    :root{--glass-blur:blur(10px) saturate(130%)}
+    .nav{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .itile{backdrop-filter:none;-webkit-backdrop-filter:none}
+    .bg i,.bg i:nth-child(n){animation:none;will-change:auto;filter:blur(60px)}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 100 70" aria-hidden="true"><polygon fill="#F4F6F8" points="0,0 24,0 50,26 76,0 100,0 100,70 76,70 76,32 50,58 24,32 24,70 0,70"/></svg>
+      Mado Labs
+    </a>
+    <nav class="nav-links">
+      <a href="#tools">Tools</a>
+      <a href="#gratis">Gratis</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ghost" href="#tools">Lihat tools</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-waves" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#7FA4FF" stroke-width="1">
+      <path d="M0 520 C 240 440, 480 600, 720 520 S 1200 440, 1440 520"/>
+      <path d="M0 560 C 240 480, 480 640, 720 560 S 1200 480, 1440 560"/>
+      <path d="M0 600 C 240 520, 480 680, 720 600 S 1200 520, 1440 600"/>
+      <path d="M0 640 C 240 560, 480 720, 720 640 S 1200 560, 1440 640"/>
+      <path d="M0 200 C 300 140, 600 260, 900 200 S 1300 120, 1440 180" opacity=".5"/>
+      <path d="M0 240 C 300 180, 600 300, 900 240 S 1300 160, 1440 220" opacity=".5"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><i></i>Studio tools AI</span>
+      <h1 class="ital">Tools AI yang langsung kasih <em>hasil jadi.</em></h1>
+      <p class="hero-sub">Tidak perlu pandai menulis prompt. Buka, isi, dapat hasil. Sekali bayar, dipakai berulang, tanpa langganan.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#tools">Lihat SoalSiap</a>
+      <a class="btn btn-ghost" href="#gratis">Prompt gratis</a>
+      <span class="note">Dibuat oleh tim di balik @madolabs.ai</span>
+    </div>
+    <div class="mascot">
+      <img class="cast" src="img/maskot-tunjuk.webp" alt="" aria-hidden="true" width="453" height="879">
+      <img src="img/maskot-tunjuk.webp" alt="Maskot Mado Labs menunjuk ke judul" width="453" height="879">
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="values">
+  <div class="wrap">
+    <div class="sec-head"><h2>Kenapa tools Mado Labs</h2></div>
+    <div class="vgrid">
+      <div class="vitem">
+        <div class="itile"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Hasil jadi, bukan prompt</h3>
+        <p>Anda tinggal mengisi. Tools yang mengurus perintah ke AI, jadi hasilnya konsisten tiap kali dipakai.</p>
+      </div>
+      <div class="vitem">
+        <div class="itile"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+        <h3>Sekali bayar</h3>
+        <p>Tanpa langganan bulanan. Beli sekali di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118">, lalu pakai berulang kali.</p>
+      </div>
+      <div class="vitem">
+        <div class="itile"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Jujur soal AI</h3>
+        <p>AI bisa keliru. Karena itu tools kami memudahkan Anda memeriksa hasil sebelum dipakai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP (pengganti logo partner) -->
+<div class="strip">
+  <div class="wrap">
+    <p>Cukup pakai yang sudah Anda punya</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Browser HP atau laptop</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Tanpa install aplikasi</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Masuk dengan akun Google</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Bayar sekali di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118"></span>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tools Mado Labs</h2>
+      <p>Satu tools, satu hasil yang jelas.</p>
+    </div>
+    <div class="tgrid">
+      <!-- SoalSiap (ditonjolkan) -->
+      <article class="tcard feat">
+        <div>
+          <span class="badge ok">Tersedia</span>
+          <div class="itile"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>SoalSiap</h3>
+          <div class="for">Untuk guru SD kelas 4-6</div>
+          <p class="desc">Soal ulangan pilihan ganda siap cetak, disusun dari materi yang Bapak/Ibu tempel sendiri.</p>
+          <ul class="ticks">
+            <li>Tiap soal menampilkan kutipan kalimat sumber, mudah dicek</li>
+            <li>Paket A dan B diacak otomatis, kunci ikut menyesuaikan</li>
+            <li>Versi Siswa dan versi Guru, bisa cetak A4, Letter, atau F4</li>
+            <li>Bisa dari HP atau laptop</li>
+          </ul>
+        </div>
+        <div class="price">
+          <div class="amt">Rp49.000<small>sekali bayar</small></div>
+          <div class="when">Harga ini sampai 31 Jan. Mulai 1 Feb jadi Rp69.000.</div>
+          <a class="btn btn-primary" href="https://madolabs.lynk.id/p/soalsiap">Beli SoalSiap di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118"></a>
+        </div>
+      </article>
+
+      <!-- Paket Promosi (segera) -->
+      <article class="tcard soonc">
+        <span class="badge soon">Segera</span>
+        <div class="itile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-9 8"/></svg></div>
+        <h3>Paket Promosi 1-Klik</h3>
+        <div class="for">Untuk penjual makanan dan minuman rumahan</div>
+        <p class="desc">Foto jualan dari HP jadi foto yang rapi, lengkap dengan caption dan postingan siap unggah.</p>
+      </article>
+
+      <!-- Usulan tools berikutnya -->
+      <article class="tcard soonc">
+        <span class="badge soon">Ide</span>
+        <div class="itile"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>Tools berikutnya</h3>
+        <div class="for">Dari masalah yang Anda kirim</div>
+        <p class="desc">Ada pekerjaan berulang yang ingin dibantu AI? Ceritakan lewat DM. Tools baru kami mulai dari situ.</p>
+        <a class="btn btn-ghost" href="https://instagram.com/madolabs.ai">DM @madolabs.ai</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPT GRATIS (lead magnet) -->
+<section class="gratis" id="gratis">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><i></i>Gratis</span>
+      <h2>Kumpulan prompt dari Reels</h2>
+      <p>Prompt siap salin dari tiap Reel Mado Labs. Tinggal tempel ke ChatGPT atau Gemini.</p>
+    </div>
+    <div class="lm">
+      <div class="lm-info">
+        <div class="pdf" aria-hidden="true">
+          <div class="pdf-cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 20V4h4.2L12 12.6 17.8 4H22v16h-4V10.6l-6 8.6-6-8.6V20z"/></svg><em>PDF</em><span class="pdf-art"><img src="img/maskot-semangat.webp" alt="" width="323" height="880" loading="lazy" decoding="async"></span><b>Kumpulan Prompt</b><span>dari Reels Mado Labs</span></div>
+        </div>
+        <div>
+          <h3>Isinya</h3>
+          <ul class="ticks"><li>Suruh AI nanya dulu</li><li>Data pribadi di ChatGPT</li><li>Sebut nama efeknya</li><li>Jangan download AI baru dulu</li><li>Nyalakan 3 setelan AI</li><li>3 trik prompting</li></ul>
+        </div>
+      </div>
+      <form id="fg" class="lm-form">
+        <div>
+          <h3>Kirim ke WhatsApp Anda</h3>
+          <p class="lm-sub">Isi nama dan nomor, PDF-nya kami kirim lewat WhatsApp.</p>
+        </div>
+        <div><label for="gn">Nama</label><input id="gn" placeholder="Nama Anda" autocomplete="name" required></div>
+        <div><label for="gw">Nomor WhatsApp</label><input id="gw" type="tel" inputmode="tel" placeholder="08xx xxxx xxxx" autocomplete="tel" required></div>
+        <button class="btn btn-primary" type="submit">Kirim PDF ke WhatsApp saya</button>
+        <p class="lm-note">Nomor Anda hanya dipakai untuk mengirim PDF dan kabar tools baru dari Mado Labs.</p>
+        <div class="done" id="okg">Contoh tampilan: form belum tersambung ke mana pun.</div>
+      </form>
+    </div>
+    <div class="follow-row">
+      <span>Tonton Reels-nya juga</span>
+      <div class="follow"><a class="btn btn-ghost" href="#"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a class="btn btn-ghost" href="#"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a><a class="btn btn-ghost" href="#"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-layout">
+    <div class="faq-mascot">
+      <div class="mascot"><img src="img/maskot-mikir.webp" alt="Maskot Mado Labs sedang berpikir" width="297" height="877" loading="lazy" decoding="async"></div>
+      <div>
+        <h2>Pertanyaan yang sering muncul</h2>
+        <p>Belum terjawab? Chat admin di WhatsApp.</p>
+      </div>
+    </div>
+    <div class="faq-panel">
+      <details><summary>Apa itu Mado Labs?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Kami membuat konten belajar AI di Instagram, TikTok, dan Facebook, lalu membuat tools AI sederhana untuk pekerjaan yang berulang. Setiap tools punya satu tugas yang jelas.</div></details>
+      <details open><summary>Kenapa sekali bayar, bukan langganan?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Tools kami berjalan lewat akun Google Anda sendiri, jadi kami tidak perlu menarik biaya bulanan. Bayar sekali di <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118">, lalu pakai berulang.</div></details>
+      <details><summary>Setelah beli, bagaimana cara memakainya?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Anda menerima link tools dari <img class="lynk" src="img/lynk-id.png" alt="Lynk.id" width="490" height="118">. Buka link itu, masuk dengan email yang sama seperti saat membeli, lalu tools siap dipakai.</div></details>
+      <details><summary>Bisa dipakai di HP?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Bisa, lewat Chrome atau Safari. Tidak perlu memasang aplikasi.</div></details>
+      <details><summary>Prompt gratisnya dikirim lewat apa?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Lewat WhatsApp, ke nomor yang Anda isi di form. Nomor itu hanya dipakai untuk mengirim PDF dan kabar tools baru dari Mado Labs.</div></details>
+      <details><summary>Apakah hasil AI selalu benar?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Tidak selalu. Karena itu tools kami dibuat supaya hasilnya mudah diperiksa dan diubah sebelum Anda pakai.</div></details>
+      <details><summary>Kapan Paket Promosi 1-Klik dirilis?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Belum ada tanggal pasti. Pantau @madolabs.ai untuk kabar rilisnya.</div></details>
+      <details><summary>Gagal masuk setelah membeli?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans">Pastikan memakai email yang sama dengan saat membeli. Kalau masih gagal, hubungi admin di WhatsApp 0823-4377-7241.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#"><svg viewBox="0 0 100 70" aria-hidden="true"><polygon fill="#fff" points="0,0 24,0 50,26 76,0 100,0 100,70 76,70 76,32 50,58 24,32 24,70 0,70"/></svg>Mado Labs</a>
+        <p>Tools AI yang langsung kasih hasil jadi. Sekali bayar, dipakai berulang, tanpa langganan.</p>
+      </div>
+      <div><h4>Tools</h4><ul><li><a href="#tools">SoalSiap</a></li><li><a href="#tools">Paket Promosi 1-Klik</a></li></ul></div>
+      <div><h4>Belajar</h4><ul><li><a href="#gratis">Prompt gratis</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Kontak</h4><ul><li><a href="#">WhatsApp admin</a></li><li><a href="#">@madolabs.ai</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Mado Labs</span>
+      <div class="soc"><a href="#" aria-label="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="#" aria-label="TikTok"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="#" aria-label="Facebook"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="tag-mock">Contoh tampilan</div>
+
+<script>
+  document.getElementById('fg').addEventListener('submit', function(e){
+    e.preventDefault(); document.getElementById('okg').style.display='block';
+  });
+  // Hanya satu jawaban FAQ terbuka sekaligus, seperti referensi
+  document.querySelectorAll('details').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open) document.querySelectorAll('details').forEach(function(o){ if(o!==d) o.open=false; });
+    });
+  });
+</script>
+<script>
+  // Header berubah jadi pil kaca setelah halaman digulir sedikit
+  (function(){
+    var nav = document.querySelector('header.nav');
+    function cek(){ nav.classList.toggle('scrolled', window.scrollY > 24); }
+    window.addEventListener('scroll', cek, { passive:true }); cek();
+  })();
+</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+  // Scroll halus. Dimatikan kalau pengunjung memilih "kurangi animasi".
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var lenis = new Lenis({ duration: 1.15, easing: function(t){ return 1 - Math.pow(1 - t, 4); }, smoothWheel: true });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    // Tombol menu dan tombol ke bagian lain ikut meluncur halus, berhenti pas di bawah nav
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href');
+        if (id.length < 2) return;
+        var el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        lenis.scrollTo(el, { offset: -72 });
+      });
+    });
+  }
+</script>
+<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+  <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="trk" cx="18" cy="18" r="16"/><circle class="bar" cx="18" cy="18" r="16" pathLength="100"/></svg>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+  // Muncul setelah digulir 600px. Lingkaran biru menunjukkan seberapa jauh halaman sudah dibaca.
+  (function(){
+    var b = document.getElementById('toTop'), bar = b.querySelector('.bar'), soc = document.querySelector('footer .soc');
+    function upd(){
+      var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      b.classList.toggle('show', y > 600);
+      // Naik bila tombol akan menutupi ikon sosial di footer
+      var lift = 0;
+      if (soc) {
+        var s = soc.getBoundingClientRect();
+        var bottom = parseFloat(getComputedStyle(b).bottom) || 20;
+        if (s.top < innerHeight) lift = Math.max(0, innerHeight - s.top + 16 - bottom);
+      }
+      b.style.setProperty('--lift', lift + 'px');
+      bar.style.strokeDashoffset = 100 - (max > 0 ? Math.min(y / max, 1) * 100 : 0);
+    }
+    window.addEventListener('scroll', upd, { passive:true }); window.addEventListener('resize', upd); upd();
+    b.addEventListener('click', function(){
+      if (window.lenis) window.lenis.scrollTo(0, { duration: 1.4 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+<script>
+  // Posisi kursor untuk cahaya senter di kartu
+  document.querySelectorAll('.tcard,.rcard,.chip,.vitem').forEach(function(el){
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  // Judul muncul kata demi kata saat masuk layar
+  (function(){
+    if (!window.gsap || !window.ScrollTrigger) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.lenis) { lenis.on('scroll', ScrollTrigger.update); }
+
+    // Pecah teks jadi kata, tetap mempertahankan <em> dan tag lain di dalam judul
+    function split(el){
+      var words = [];
+      (function walk(node){
+        Array.prototype.slice.call(node.childNodes).forEach(function(n){
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function(part){
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              var w = document.createElement('span'); w.className = 'w';
+              var i = document.createElement('span'); i.className = 'wi'; i.textContent = part;
+              w.appendChild(i); frag.appendChild(w); words.push(i);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && !n.classList.contains('w')) { walk(n); }
+        });
+      })(el);
+      return words;
+    }
+
+    var heads = document.querySelectorAll('.hero h1, .sec-head h2, .faq-mascot h2');
+    heads.forEach(function(h){
+      var words = split(h);
+      var isHero = h.closest('.hero');
+      gsap.set(words, { yPercent: 115, rotate: 4, opacity: 0 });
+      gsap.to(words, {
+        yPercent: 0, rotate: 0, opacity: 1,
+        duration: 0.85, ease: 'power3.out',
+        stagger: isHero ? 0.08 : 0.06,
+        delay: isHero ? 0.15 : 0,
+        scrollTrigger: isHero ? null : { trigger: h, start: 'top 88%', once: true },
+        // Setelah selesai, lepas pemotong supaya ekor huruf (j, g, y) dan bayangan tidak terpotong
+        onComplete: function(){ h.querySelectorAll('.w').forEach(function(w){ w.classList.add('w-open'); }); }
+      });
+    });
+
+    // Hitung ulang posisi setelah gambar & font selesai dimuat
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  })();
+</script>
+<script>
+  // Kartu masuk dengan GSAP: naik + membesar sedikit + muncul, berurutan bila masuk layar bersamaan.
+  // Setelah selesai, gaya sementara dibersihkan supaya efek hover kembali aktif.
+  (function(){
+    if (!window.gsap || !window.IntersectionObserver) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cards = document.querySelectorAll('.vitem, .chip, .tcard, .rcard, .follow .btn, .faq-panel, .lm');
+    gsap.set(cards, { opacity: 0, y: 40, scale: 0.96 });
+    var io = new IntersectionObserver(function(entries){
+      var masuk = entries.filter(function(e){ return e.isIntersecting; })
+        .sort(function(a,b){ return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; });
+      masuk.forEach(function(en, i){
+        io.unobserve(en.target);
+        gsap.to(en.target, { opacity: 1, y: 0, scale: 1, duration: 0.8, delay: Math.min(i, 6) * 0.09, ease: 'expo.out', clearProps: 'opacity,transform' });
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    cards.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
