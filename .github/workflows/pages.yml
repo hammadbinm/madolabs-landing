@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Isi kode build di footer
+        run: |
+          BUILD="${GITHUB_SHA::7} ($(TZ=Asia/Jakarta date +'%d-%m-%Y'))"
+          sed -i "s/__BUILD__/${BUILD}/" mockup/index.html
+          grep -o 'data-build="[^"]*"' mockup/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: mockup
